@@ -22,9 +22,17 @@ pipeline {
         }
         stage('API testing with postman') {
             steps {
-                sh 'docker compose up api_test --abort-on-container-exit --build'
+                sh '''rm -rf postman-test-report/
+                docker compose up api_test --abort-on-container-exit --build
+                '''
             }
         }
+    }
+    
+    post {
+      always {
+        junit stdioRetention: '', testResults: 'postman-test-report/*.xml'
+      }
     }
 }
 
