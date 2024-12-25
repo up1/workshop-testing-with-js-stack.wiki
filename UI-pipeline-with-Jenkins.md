@@ -1,5 +1,4 @@
-```
-pipeline {
+```pipeline {
     agent {
       label 'node01'
     }
@@ -8,6 +7,12 @@ pipeline {
         stage('Pull code') {
             steps {
                 git branch: 'main', url: 'https://github.com/up1/workshop-testing-with-js-stack.git'
+            }
+        }
+        
+        stage('Start UI server') {
+            steps {
+                sh 'docker compose up -d ui'
             }
         }
         
